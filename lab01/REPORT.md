@@ -49,3 +49,23 @@ Workshop 01 is complete and reproducible. VM builds from code, IP is static, SSH
 
 ### Appendix - Repo
 https://github.com/kennedyadosibe/bcp307-lab
+
+### Appendix A - Commands Used
+
+| Command | Meaning |
+| --- | --- |
+| vagrant up / halt / status / ssh / destroy | Start, safely stop, show state, log in to, or delete the VM. |
+| hostnamectl | Show the server's name, OS and kernel. |
+| ip -brief addr | Short list of network interfaces and their addresses. |
+| lsblk | List disks, partitions and logical volumes. |
+| ping -c 3 HOST | Send 3 test packets to check connectivity (on Windows, ping HOST). |
+| sudo | Run a command as administrator (root). |
+| cat FILE | Print a file's contents. |
+| tee FILE | Write text into FILE (used with sudo to write protected files). |
+| chmod 600 / 700 | Set permissions so that only the owner can read/write (600) or enter (700). |
+| netplan generate / try | Check Netplan syntax / apply it temporarily with automatic rollback. |
+| ssh-keygen -t ed25519 | Create an Ed25519 key pair (private + public). |
+| ssh -i KEY user@host | Log in with a specific private key. |
+| sshd -t / sshd -T | Test the SSH server config / print the settings in effect. |
+| systemctl reload ssh | Make the SSH server re-read its config without dropping sessions. |
+| journalctl -u ssh | Read the SSH service's log. |
