@@ -1,0 +1,4 @@
+﻿.vagrant/
+*.vdi
+*.box
+lab01-log.txt

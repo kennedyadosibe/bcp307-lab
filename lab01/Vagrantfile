@@ -1,0 +1,29 @@
+Vagrant.configure("2") do |config|
+  config.vm.boot_timeout = 600
+  config.vm.define "lin-srv01" do |srv|
+  srv.vm.box = "bento/ubuntu-24.04"
+  srv.vm.hostname = "lin-srv01"
+  # Adapter 2: Host-Only deterministic IP (192.168.56.10/24)
+  srv.vm.network "private_network", ip: "192.168.56.10", netmask: "255.255.255.0"
+  srv.vm.provider "virtualbox" do |vb|
+  vb.name = "bcp307-lin-srv01"
+  vb.cpus = 2
+  vb.memory = 2048
+  # Pre-create and attach 3 x 10 GB virtual disks for Workshop 02 (RAID & LVM)
+  disk1 = "./disk1.vdi"
+  disk2 = "./disk2.vdi"
+  disk3 = "./disk3.vdi"
+  unless File.exist?(disk1)
+  vb.customize ["createmedium", "disk", "--filename", disk1, "--size", 10240]
+  vb.customize ["createmedium", "disk", "--filename", disk2, "--size", 10240]
+  vb.customize ["createmedium", "disk", "--filename", disk3, "--size", 10240]
+  end
+  vb.customize ["storageattach", :id, "--storagectl", "SATA Controller",
+  "--port", 1, "--device", 0, "--type", "hdd", "--medium", disk1]
+  vb.customize ["storageattach", :id, "--storagectl", "SATA Controller",
+  "--port", 2, "--device", 0, "--type", "hdd", "--medium", disk2]
+  vb.customize ["storageattach", :id, "--storagectl", "SATA Controller",
+  "--port", 3, "--device", 0, "--type", "hdd", "--medium", disk3]
+  end
+  end
+end
